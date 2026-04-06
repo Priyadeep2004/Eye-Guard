@@ -5,42 +5,59 @@ import "./globals.css";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "EyeGuard - Medical Eye Health Monitoring",
+  title: "EyeGuard | Intelligent Eye Health Monitoring",
   description:
-    "AI-powered eye strain detection and health monitoring system. Track blinks, prevent fatigue, and protect your vision with real-time analytics.",
+    "Protect your vision with AI-powered eye health monitoring. Real-time blink detection, fatigue analysis, and personalized insights. Trusted by 10,000+ users worldwide.",
   keywords: [
     "eye health",
     "blink detection",
-    "eye strain",
+    "eye strain prevention",
     "digital wellness",
     "computer vision syndrome",
     "eye tracking",
+    "fatigue detection",
+    "vision care",
   ],
-  authors: [{ name: "EyeGuard Medical" }],
+  authors: [{ name: "EyeGuard" }],
+  creator: "EyeGuard",
+  publisher: "EyeGuard",
   openGraph: {
-    title: "EyeGuard - Medical Eye Health Monitoring",
+    title: "EyeGuard | Intelligent Eye Health Monitoring",
     description:
-      "AI-powered eye strain detection and health monitoring system",
+      "Protect your vision with AI-powered eye health monitoring. Real-time blink detection and fatigue analysis.",
     type: "website",
+    locale: "en_US",
+    siteName: "EyeGuard",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "EyeGuard | Intelligent Eye Health Monitoring",
+    description:
+      "Protect your vision with AI-powered eye health monitoring.",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#0d9488" },
-    { media: "(prefers-color-scheme: dark)", color: "#14b8a6" },
+    { media: "(prefers-color-scheme: light)", color: "#1e3a5f" },
+    { media: "(prefers-color-scheme: dark)", color: "#3b82f6" },
   ],
 };
 
@@ -51,7 +68,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen font-sans">{children}</body>
+      <body className="min-h-screen font-sans antialiased">{children}</body>
     </html>
   );
 }

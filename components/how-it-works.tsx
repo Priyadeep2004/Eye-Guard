@@ -1,105 +1,118 @@
-import { Camera, Cpu, BarChart, Bell } from "lucide-react";
+"use client";
+
+import { motion } from "framer-motion";
+import { Camera, Cpu, Activity, Bell } from "lucide-react";
 
 const steps = [
   {
-    step: "01",
+    number: "01",
     icon: Camera,
-    title: "Enable Camera",
+    title: "Allow camera access",
     description:
-      "Grant camera access for real-time eye tracking. All processing happens locally on your device.",
+      "Grant permission for EyeGuard to use your webcam. All processing happens locally - no video is ever stored or transmitted.",
   },
   {
-    step: "02",
+    number: "02",
     icon: Cpu,
-    title: "AI Analysis",
+    title: "AI analyzes your eyes",
     description:
-      "MediaPipe Face Mesh detects 468 facial landmarks and calculates Eye Aspect Ratio in real-time.",
+      "Our AI tracks 468 facial landmarks in real-time, calculating your Eye Aspect Ratio to detect blinks and fatigue.",
   },
   {
-    step: "03",
-    icon: BarChart,
-    title: "Health Monitoring",
+    number: "03",
+    icon: Activity,
+    title: "Monitor your health",
     description:
-      "Track blink rate, detect fatigue levels, and receive a comprehensive eye health score.",
+      "View real-time blink rates, fatigue levels, and receive a comprehensive eye health score throughout your session.",
   },
   {
-    step: "04",
+    number: "04",
     icon: Bell,
-    title: "Smart Alerts",
+    title: "Get smart alerts",
     description:
-      "Get timely reminders for breaks and instant alerts when eye strain is detected.",
+      "Receive gentle reminders for breaks and instant notifications when eye strain is detected.",
   },
 ];
 
 export function HowItWorksSection() {
   return (
-    <section className="py-20 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            How EyeGuard Protects Your Vision
+    <section id="how-it-works" className="relative py-24 sm:py-32 bg-secondary/30">
+      <div className="mx-auto max-w-6xl px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-2xl mx-auto"
+        >
+          <span className="text-sm font-medium tracking-wide text-heal uppercase">
+            Getting Started
+          </span>
+          <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Start protecting your eyes in minutes
           </h2>
           <p className="mt-4 text-pretty text-lg text-muted-foreground">
-            Simple setup, powerful protection. Start monitoring your eye health
-            in seconds.
+            No signup required. No downloads. Just open your browser and start
+            monitoring.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="mt-16">
-          <div className="relative">
-            {/* Connection Line */}
-            <div className="absolute left-1/2 top-0 hidden h-full w-0.5 -translate-x-1/2 bg-gradient-to-b from-medical-teal via-medical-blue to-success lg:block" />
+        <div className="mt-16 relative">
+          {/* Connection line - desktop only */}
+          <div className="absolute top-24 left-0 right-0 hidden lg:block">
+            <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-border to-transparent" />
+          </div>
 
-            <div className="grid gap-8 lg:gap-0">
-              {steps.map((item, index) => (
-                <div
-                  key={item.step}
-                  className={`relative flex items-center gap-8 lg:gap-16 ${
-                    index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
-                  }`}
-                >
-                  {/* Content */}
-                  <div
-                    className={`flex-1 ${
-                      index % 2 === 0 ? "lg:text-right" : "lg:text-left"
-                    }`}
-                  >
-                    <div
-                      className={`inline-flex items-center gap-4 ${
-                        index % 2 === 0
-                          ? "flex-row lg:flex-row-reverse"
-                          : "flex-row"
-                      }`}
-                    >
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-medical-teal/10">
-                        <item.icon className="h-6 w-6 text-medical-teal" />
-                      </div>
-                      <div>
-                        <div className="text-sm font-medium text-medical-teal">
-                          Step {item.step}
-                        </div>
-                        <h3 className="text-xl font-bold text-foreground">
-                          {item.title}
-                        </h3>
-                      </div>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step, i) => (
+              <motion.div
+                key={step.number}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.15 }}
+                className="relative"
+              >
+                {/* Step card */}
+                <div className="rounded-2xl border border-border bg-card p-6 shadow-soft h-full">
+                  {/* Number badge */}
+                  <div className="relative mb-6 flex items-center justify-center">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand shadow-soft">
+                      <step.icon className="h-6 w-6 text-primary-foreground" />
                     </div>
-                    <p className="mt-4 text-muted-foreground">
-                      {item.description}
-                    </p>
+                    <span className="absolute -top-2 -right-2 flex h-7 w-7 items-center justify-center rounded-full bg-heal text-xs font-bold text-primary-foreground">
+                      {step.number}
+                    </span>
                   </div>
 
-                  {/* Center Circle */}
-                  <div className="relative z-10 hidden lg:block">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-background bg-medical-teal text-xl font-bold text-white shadow-lg">
-                      {item.step}
-                    </div>
-                  </div>
-
-                  {/* Empty space for alternating layout */}
-                  <div className="hidden flex-1 lg:block" />
+                  <h3 className="text-lg font-semibold text-foreground">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {step.description}
+                  </p>
                 </div>
-              ))}
-            </div>
+
+                {/* Arrow connector - desktop only */}
+                {i < steps.length - 1 && (
+                  <div className="absolute top-24 -right-4 hidden lg:block">
+                    <svg
+                      className="h-4 w-8 text-border"
+                      fill="none"
+                      viewBox="0 0 32 16"
+                    >
+                      <path
+                        d="M0 8h28m0 0l-6-6m6 6l-6 6"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
+                )}
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>

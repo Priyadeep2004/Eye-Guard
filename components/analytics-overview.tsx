@@ -10,16 +10,16 @@ const stats = [
     value: "92",
     suffix: "/100",
     grade: "A+",
-    color: "bg-success/10 text-success",
-    iconColor: "text-success",
+    color: "bg-heal/10",
+    iconColor: "text-heal",
   },
   {
     icon: Clock,
     label: "Total Sessions",
     value: "24",
     description: "Last 7 days",
-    color: "bg-medical-blue/10 text-medical-blue",
-    iconColor: "text-medical-blue",
+    color: "bg-brand/10",
+    iconColor: "text-brand",
   },
   {
     icon: Eye,
@@ -27,8 +27,8 @@ const stats = [
     value: "18.5",
     suffix: "h",
     description: "Total hours",
-    color: "bg-medical-teal/10 text-medical-teal",
-    iconColor: "text-medical-teal",
+    color: "bg-calm/10",
+    iconColor: "text-calm",
   },
   {
     icon: Activity,
@@ -36,7 +36,7 @@ const stats = [
     value: "17.2",
     suffix: "/min",
     description: "Optimal range",
-    color: "bg-warning/10 text-warning",
+    color: "bg-warning/10",
     iconColor: "text-warning",
   },
 ];
@@ -45,7 +45,7 @@ export function AnalyticsOverview() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {stats.map((stat) => (
-        <Card key={stat.label} className="transition-all hover:shadow-md">
+        <Card key={stat.label} className="hover:shadow-soft-lg transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-muted-foreground">
@@ -58,7 +58,7 @@ export function AnalyticsOverview() {
               </div>
             </div>
             <div className="mt-3 flex items-baseline gap-1">
-              <span className="text-3xl font-bold text-foreground">
+              <span className="text-3xl font-semibold text-foreground">
                 {stat.value}
               </span>
               {stat.suffix && (
@@ -70,7 +70,7 @@ export function AnalyticsOverview() {
             {stat.grade && (
               <div className="mt-2">
                 <span className="text-sm text-muted-foreground">Grade: </span>
-                <span className={`font-bold ${stat.iconColor}`}>
+                <span className={`font-semibold ${stat.iconColor}`}>
                   {stat.grade}
                 </span>
               </div>

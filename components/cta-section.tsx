@@ -1,104 +1,86 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowRight, Shield } from "lucide-react";
+import { ArrowRight, Shield, Clock, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 
 export function CTASection() {
   return (
-    <section className="relative overflow-hidden py-20 sm:py-32">
-      <div className="absolute inset-0 gradient-medical opacity-95" />
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzBoLTZWMGg2djMwem0tNiAwSDB2LTZoMzB2NnoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-20" />
+    <section className="relative py-24 sm:py-32 overflow-hidden">
+      {/* Background gradient */}
+      <div className="absolute inset-0 gradient-brand" />
+      
+      {/* Decorative elements */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-10 left-10 h-64 w-64 rounded-full border border-white/20" />
+        <div className="absolute bottom-10 right-10 h-96 w-96 rounded-full border border-white/20" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full border border-white/10" />
+      </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-1.5">
-            <Shield className="h-4 w-4 text-white" />
-            <span className="text-sm font-medium text-white">
-              Start Protecting Your Eyes Today
-            </span>
-          </div>
-
-          <h2 className="text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Your Eyes Deserve the Best Care
+      <div className="relative mx-auto max-w-6xl px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center"
+        >
+          <h2 className="text-balance text-3xl font-semibold tracking-tight text-primary-foreground sm:text-4xl lg:text-5xl">
+            Your eyes work hard for you.
+            <br />
+            Return the favor.
           </h2>
 
-          <p className="mt-6 text-pretty text-lg text-white/90">
-            Join thousands of users who have improved their eye health with
-            EyeGuard. No sign-up required. Start monitoring your eyes in
-            seconds.
+          <p className="mx-auto mt-6 max-w-xl text-pretty text-lg text-primary-foreground/80">
+            Start monitoring your eye health today. No signup, no downloads,
+            completely free. Just open your browser and protect your vision.
           </p>
 
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link href="/monitor">
               <Button
-                size="xl"
-                className="gap-2 bg-white text-medical-teal hover:bg-white/90"
+                size="lg"
+                className="h-13 gap-2 rounded-xl bg-white px-8 text-base text-brand shadow-soft-lg hover:bg-white/90 transition-all duration-300"
               >
                 Start Free Monitoring
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
             <Link href="/analytics">
               <Button
                 variant="outline"
-                size="xl"
-                className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white"
+                size="lg"
+                className="h-13 rounded-xl border-2 border-white/30 bg-transparent px-8 text-base text-primary-foreground hover:bg-white/10 hover:text-primary-foreground transition-all duration-300"
               >
-                View Demo Analytics
+                View Demo
               </Button>
             </Link>
           </div>
 
-          <div className="mt-12 flex flex-wrap justify-center gap-8 text-sm text-white/80">
-            <div className="flex items-center gap-2">
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+          {/* Trust badges */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mt-12 flex flex-wrap justify-center gap-8"
+          >
+            {[
+              { icon: Shield, text: "No signup required" },
+              { icon: Clock, text: "Setup in 30 seconds" },
+              { icon: Eye, text: "100% privacy focused" },
+            ].map((item) => (
+              <div
+                key={item.text}
+                className="flex items-center gap-2 text-sm text-primary-foreground/80"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              No signup required
-            </div>
-            <div className="flex items-center gap-2">
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              100% free to use
-            </div>
-            <div className="flex items-center gap-2">
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              Privacy-first design
-            </div>
-          </div>
-        </div>
+                <item.icon className="h-4 w-4" />
+                <span>{item.text}</span>
+              </div>
+            ))}
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

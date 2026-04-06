@@ -1,70 +1,86 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: oklch(0.99 0.002 240);
-  --color-foreground: oklch(0.13 0.02 250);
+  /* Warm, trustworthy medical palette - inspired by professional healthcare */
+  --color-background: oklch(0.985 0.003 70);
+  --color-foreground: oklch(0.18 0.02 250);
   --color-card: oklch(1 0 0);
-  --color-card-foreground: oklch(0.13 0.02 250);
+  --color-card-foreground: oklch(0.18 0.02 250);
   --color-popover: oklch(1 0 0);
-  --color-popover-foreground: oklch(0.13 0.02 250);
-  --color-primary: oklch(0.55 0.15 200);
+  --color-popover-foreground: oklch(0.18 0.02 250);
+  
+  /* Deep navy blue - trustworthy, professional */
+  --color-primary: oklch(0.35 0.12 250);
   --color-primary-foreground: oklch(0.99 0.002 240);
-  --color-secondary: oklch(0.95 0.01 240);
+  
+  /* Soft warm gray */
+  --color-secondary: oklch(0.96 0.006 70);
   --color-secondary-foreground: oklch(0.25 0.02 250);
-  --color-muted: oklch(0.95 0.01 240);
-  --color-muted-foreground: oklch(0.5 0.02 250);
-  --color-accent: oklch(0.95 0.01 240);
+  
+  --color-muted: oklch(0.94 0.008 70);
+  --color-muted-foreground: oklch(0.45 0.02 250);
+  
+  --color-accent: oklch(0.95 0.015 180);
   --color-accent-foreground: oklch(0.25 0.02 250);
-  --color-destructive: oklch(0.55 0.2 25);
+  
+  --color-destructive: oklch(0.55 0.18 20);
   --color-destructive-foreground: oklch(0.99 0.002 240);
-  --color-success: oklch(0.6 0.18 145);
+  
+  /* Soft teal green - health, vitality */
+  --color-success: oklch(0.58 0.14 165);
   --color-success-foreground: oklch(0.99 0.002 240);
-  --color-warning: oklch(0.75 0.15 70);
-  --color-warning-foreground: oklch(0.25 0.02 250);
-  --color-border: oklch(0.9 0.01 240);
-  --color-input: oklch(0.9 0.01 240);
-  --color-ring: oklch(0.55 0.15 200);
-  --color-medical-teal: oklch(0.55 0.12 185);
-  --color-medical-teal-light: oklch(0.92 0.04 185);
-  --color-medical-blue: oklch(0.55 0.15 230);
-  --color-medical-green: oklch(0.6 0.18 145);
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
+  
+  /* Warm amber */
+  --color-warning: oklch(0.78 0.14 65);
+  --color-warning-foreground: oklch(0.22 0.02 250);
+  
+  --color-border: oklch(0.92 0.005 70);
+  --color-input: oklch(0.92 0.005 70);
+  --color-ring: oklch(0.35 0.12 250);
+  
+  /* Medical brand colors - softer, more human */
+  --color-brand: oklch(0.45 0.12 220);
+  --color-brand-light: oklch(0.94 0.03 220);
+  --color-brand-dark: oklch(0.32 0.10 220);
+  --color-heal: oklch(0.55 0.12 165);
+  --color-heal-light: oklch(0.92 0.04 165);
+  --color-calm: oklch(0.58 0.08 280);
+  
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.125rem;
   --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 .dark {
-  --color-background: oklch(0.12 0.02 250);
-  --color-foreground: oklch(0.95 0.01 240);
-  --color-card: oklch(0.15 0.02 250);
-  --color-card-foreground: oklch(0.95 0.01 240);
-  --color-popover: oklch(0.15 0.02 250);
-  --color-popover-foreground: oklch(0.95 0.01 240);
-  --color-primary: oklch(0.65 0.15 200);
-  --color-primary-foreground: oklch(0.12 0.02 250);
-  --color-secondary: oklch(0.22 0.02 250);
-  --color-secondary-foreground: oklch(0.95 0.01 240);
-  --color-muted: oklch(0.22 0.02 250);
-  --color-muted-foreground: oklch(0.65 0.01 240);
-  --color-accent: oklch(0.22 0.02 250);
-  --color-accent-foreground: oklch(0.95 0.01 240);
-  --color-destructive: oklch(0.55 0.2 25);
-  --color-destructive-foreground: oklch(0.99 0.002 240);
-  --color-success: oklch(0.6 0.18 145);
-  --color-success-foreground: oklch(0.99 0.002 240);
-  --color-warning: oklch(0.75 0.15 70);
-  --color-warning-foreground: oklch(0.25 0.02 250);
-  --color-border: oklch(0.28 0.02 250);
-  --color-input: oklch(0.28 0.02 250);
-  --color-ring: oklch(0.65 0.15 200);
-  --color-medical-teal: oklch(0.65 0.12 185);
-  --color-medical-teal-light: oklch(0.25 0.04 185);
-  --color-medical-blue: oklch(0.65 0.15 230);
-  --color-medical-green: oklch(0.65 0.18 145);
+  --color-background: oklch(0.14 0.015 250);
+  --color-foreground: oklch(0.94 0.01 70);
+  --color-card: oklch(0.17 0.015 250);
+  --color-card-foreground: oklch(0.94 0.01 70);
+  --color-popover: oklch(0.17 0.015 250);
+  --color-popover-foreground: oklch(0.94 0.01 70);
+  --color-primary: oklch(0.65 0.12 220);
+  --color-primary-foreground: oklch(0.14 0.015 250);
+  --color-secondary: oklch(0.22 0.015 250);
+  --color-secondary-foreground: oklch(0.94 0.01 70);
+  --color-muted: oklch(0.22 0.015 250);
+  --color-muted-foreground: oklch(0.62 0.01 70);
+  --color-accent: oklch(0.25 0.02 180);
+  --color-accent-foreground: oklch(0.94 0.01 70);
+  --color-border: oklch(0.26 0.015 250);
+  --color-input: oklch(0.26 0.015 250);
+  --color-ring: oklch(0.65 0.12 220);
+  --color-brand: oklch(0.60 0.12 220);
+  --color-brand-light: oklch(0.25 0.04 220);
+  --color-brand-dark: oklch(0.45 0.10 220);
+  --color-heal: oklch(0.60 0.12 165);
+  --color-heal-light: oklch(0.25 0.04 165);
+  --color-calm: oklch(0.62 0.08 280);
 }
 
 @layer base {
@@ -91,52 +107,112 @@
     text-wrap: pretty;
   }
 
-  .gradient-medical {
-    background: linear-gradient(135deg, var(--color-medical-teal) 0%, var(--color-medical-blue) 100%);
+  /* Organic gradient - no harsh transitions */
+  .gradient-brand {
+    background: linear-gradient(
+      135deg,
+      var(--color-brand) 0%,
+      var(--color-heal) 50%,
+      var(--color-calm) 100%
+    );
   }
 
-  .gradient-health {
-    background: linear-gradient(135deg, var(--color-success) 0%, var(--color-medical-teal) 100%);
+  .gradient-soft {
+    background: linear-gradient(
+      180deg,
+      var(--color-brand-light) 0%,
+      transparent 100%
+    );
   }
 
-  .glass-card {
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+  /* Glass morphism with warmth */
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
   }
 
-  .dark .glass-card {
-    background: rgba(20, 20, 30, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  .dark .glass {
+    background: rgba(20, 24, 35, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .pulse-ring {
-    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  /* Soft shadow system */
+  .shadow-soft {
+    box-shadow: 
+      0 2px 8px -2px rgba(0, 0, 0, 0.05),
+      0 4px 16px -4px rgba(0, 0, 0, 0.08);
   }
 
-  @keyframes pulse-ring {
+  .shadow-soft-lg {
+    box-shadow: 
+      0 4px 12px -4px rgba(0, 0, 0, 0.06),
+      0 8px 32px -8px rgba(0, 0, 0, 0.12);
+  }
+
+  .shadow-glow {
+    box-shadow: 
+      0 0 40px -10px var(--color-brand);
+  }
+
+  /* Smooth animations */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: -3s;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 4s ease-in-out infinite;
+  }
+
+  .animate-breathe {
+    animation: breathe 8s ease-in-out infinite;
+  }
+
+  @keyframes float {
     0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-20px) rotate(2deg);
+    }
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    50% {
       opacity: 1;
-    }
-    50% {
-      opacity: 0.5;
+      transform: scale(1.02);
     }
   }
 
-  .animate-gradient {
-    background-size: 200% 200%;
-    animation: gradient 8s ease infinite;
-  }
-
-  @keyframes gradient {
-    0% {
-      background-position: 0% 50%;
+  @keyframes breathe {
+    0%, 100% {
+      transform: scale(1);
     }
     50% {
-      background-position: 100% 50%;
+      transform: scale(1.05);
     }
-    100% {
-      background-position: 0% 50%;
-    }
+  }
+
+  /* Grain texture for organic feel */
+  .grain {
+    position: relative;
+  }
+
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
   }
 }

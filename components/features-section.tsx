@@ -1,114 +1,124 @@
+"use client";
+
+import { motion } from "framer-motion";
 import {
   Eye,
   Activity,
-  Clock,
-  Shield,
-  BarChart3,
-  Bell,
   Brain,
-  Download,
+  Clock,
+  BarChart3,
+  Shield,
 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const features = [
   {
     icon: Eye,
-    title: "Real-Time Blink Detection",
+    title: "Real-Time Detection",
     description:
-      "Advanced MediaPipe AI tracks your blinks with 98% accuracy at 30 FPS. Detects micro-expressions and eye movements.",
-    color: "bg-medical-teal/10 text-medical-teal",
+      "Our AI tracks every blink with precision, monitoring your eye patterns to identify early signs of strain.",
+    gradient: "from-brand to-heal",
   },
   {
     icon: Activity,
-    title: "Eye Aspect Ratio Analysis",
+    title: "Smart Analytics",
     description:
-      "Continuous EAR monitoring using 468 facial landmarks. Precise measurements for accurate fatigue detection.",
-    color: "bg-medical-blue/10 text-medical-blue",
+      "Get detailed insights into your eye health over time. Understand patterns and make informed decisions.",
+    gradient: "from-heal to-calm",
   },
   {
     icon: Brain,
-    title: "AI Fatigue Prediction",
+    title: "AI-Powered Insights",
     description:
-      "Machine learning model classifies fatigue into 4 levels: Normal, Mild, Moderate, and Severe with instant alerts.",
-    color: "bg-success/10 text-success",
+      "Machine learning models trained on medical data predict fatigue levels before you feel the symptoms.",
+    gradient: "from-calm to-brand",
   },
   {
     icon: Clock,
-    title: "20-20-20 Rule Reminders",
+    title: "Break Reminders",
     description:
-      "Smart break reminders help you follow the 20-20-20 rule. Look at something 20 feet away for 20 seconds every 20 minutes.",
-    color: "bg-warning/10 text-warning",
+      "Gentle notifications remind you to follow the 20-20-20 rule, protecting your long-term vision.",
+    gradient: "from-brand to-heal",
   },
   {
     icon: BarChart3,
-    title: "Health Analytics Dashboard",
+    title: "Progress Tracking",
     description:
-      "Comprehensive wellness scores, trend analysis, and personalized insights based on your eye health patterns.",
-    color: "bg-medical-teal/10 text-medical-teal",
-  },
-  {
-    icon: Bell,
-    title: "Multi-Level Alerts",
-    description:
-      "Browser notifications, sound alerts, and visual indicators keep you informed about your eye health status.",
-    color: "bg-destructive/10 text-destructive",
+      "Watch your eye health improve over time with comprehensive dashboards and weekly reports.",
+    gradient: "from-heal to-calm",
   },
   {
     icon: Shield,
-    title: "Privacy First",
+    title: "Complete Privacy",
     description:
-      "All processing happens locally in your browser. Your camera feed never leaves your device. Zero data collection.",
-    color: "bg-medical-blue/10 text-medical-blue",
-  },
-  {
-    icon: Download,
-    title: "Export Reports",
-    description:
-      "Generate professional PDF reports, export data as CSV or JSON for healthcare professionals or personal records.",
-    color: "bg-success/10 text-success",
+      "All processing happens locally on your device. Your data never leaves your computer.",
+    gradient: "from-calm to-brand",
   },
 ];
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="py-20 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-medical-teal/30 bg-medical-teal-light px-4 py-1.5">
-            <Activity className="h-4 w-4 text-medical-teal" />
-            <span className="text-sm font-medium text-medical-teal">
-              Advanced Features
-            </span>
-          </div>
-          <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Clinical-Grade Eye Health Monitoring
+    <section id="features" className="relative py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="max-w-2xl"
+        >
+          <span className="text-sm font-medium tracking-wide text-heal uppercase">
+            Why EyeGuard
+          </span>
+          <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Built with care for your vision
           </h2>
           <p className="mt-4 text-pretty text-lg text-muted-foreground">
-            Powered by the same computer vision technology used in medical
-            research, now available for everyday eye care.
+            Every feature is designed with one goal: protecting your eyes so you
+            can focus on what matters most.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature) => (
-            <Card
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature, i) => (
+            <motion.div
               key={feature.title}
-              className="group transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="group relative rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:border-brand/20 hover:shadow-soft-lg"
             >
-              <CardHeader>
-                <div
-                  className={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl ${feature.color}`}
+              {/* Icon with gradient background */}
+              <div
+                className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${feature.gradient} shadow-soft`}
+              >
+                <feature.icon className="h-6 w-6 text-primary-foreground" />
+              </div>
+
+              <h3 className="text-lg font-semibold text-foreground">
+                {feature.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {feature.description}
+              </p>
+
+              {/* Subtle hover indicator */}
+              <div className="absolute bottom-6 right-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <svg
+                  className="h-5 w-5 text-brand"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
                 >
-                  <feature.icon className="h-6 w-6" />
-                </div>
-                <CardTitle className="text-lg">{feature.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {feature.description}
-                </p>
-              </CardContent>
-            </Card>
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>

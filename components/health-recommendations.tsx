@@ -22,7 +22,7 @@ const recommendations = [
     id: 3,
     title: "Monitor Screen Brightness",
     description:
-      "Adjust your screen brightness to match your environment. A screen that's too bright or too dim can increase eye strain.",
+      "Adjust your screen brightness to match your environment. A screen that&apos;s too bright or too dim can increase eye strain.",
     status: "suggestion",
   },
   {
@@ -36,7 +36,7 @@ const recommendations = [
     id: 5,
     title: "Position Your Screen Correctly",
     description:
-      "Keep your screen at arm's length (about 20-26 inches) and position the top of the screen at or slightly below eye level.",
+      "Keep your screen at arm&apos;s length (about 20-26 inches) and position the top of the screen at or slightly below eye level.",
     status: "suggestion",
   },
 ];
@@ -44,29 +44,31 @@ const recommendations = [
 export function HealthRecommendations() {
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <Lightbulb className="h-5 w-5 text-warning" />
+      <CardHeader className="pb-3">
+        <CardTitle className="flex items-center gap-3 text-base font-semibold">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-warning/10">
+            <Lightbulb className="h-4 w-4 text-warning" />
+          </div>
           Health Recommendations
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="space-y-4">
+        <div className="space-y-3">
           {recommendations.map((rec) => (
             <div
               key={rec.id}
-              className={`rounded-lg border p-4 ${
+              className={`rounded-xl border p-4 ${
                 rec.status === "achieved"
-                  ? "border-success/30 bg-success/5"
-                  : "border-medical-blue/30 bg-medical-blue/5"
+                  ? "border-heal/30 bg-heal/5"
+                  : "border-brand/20 bg-brand/5"
               }`}
             >
               <div className="flex items-start gap-3">
                 <div
                   className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
                     rec.status === "achieved"
-                      ? "bg-success/20 text-success"
-                      : "bg-medical-blue/20 text-medical-blue"
+                      ? "bg-heal/20 text-heal"
+                      : "bg-brand/20 text-brand"
                   }`}
                 >
                   {rec.status === "achieved" ? (

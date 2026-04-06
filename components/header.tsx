@@ -1,108 +1,135 @@
 "use client";
 
 import Link from "next/link";
-import { Eye, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-medical-teal text-white">
-            <Eye className="h-5 w-5" />
+    <header
+      className={`fixed top-0 z-50 w-full transition-all duration-500 ${
+        scrolled
+          ? "glass shadow-soft"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="relative">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand shadow-soft transition-transform duration-300 group-hover:scale-105">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                className="h-6 w-6 text-primary-foreground"
+                strokeWidth="1.5"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"
+                />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+            </div>
           </div>
           <div className="flex flex-col">
-            <span className="text-lg font-bold text-foreground">EyeGuard</span>
-            <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-              Medical
+            <span className="text-xl font-semibold tracking-tight text-foreground">
+              EyeGuard
+            </span>
+            <span className="text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
+              Vision Health
             </span>
           </div>
         </Link>
 
-        <nav className="hidden md:flex md:items-center md:gap-8">
-          <Link
-            href="/"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Home
-          </Link>
-          <Link
-            href="/monitor"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Eye Tracking
-          </Link>
-          <Link
-            href="/analytics"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Analytics
-          </Link>
-          <Link
-            href="#features"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Features
-          </Link>
+        <nav className="hidden items-center gap-1 md:flex">
+          {[
+            { href: "/", label: "Home" },
+            { href: "/monitor", label: "Monitor" },
+            { href: "/analytics", label: "Analytics" },
+            { href: "#science", label: "Science" },
+          ].map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="relative px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="hidden md:flex md:items-center md:gap-4">
-          <Button variant="ghost" size="sm">
+        <div className="hidden items-center gap-3 md:flex">
+          <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
             Sign In
           </Button>
-          <Button variant="medical" size="sm">
-            Start Monitoring
+          <Button size="sm" className="rounded-xl bg-brand px-5 text-primary-foreground shadow-soft hover:bg-brand-dark">
+            Get Started
           </Button>
         </div>
 
         <button
-          className="md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-xl text-foreground transition-colors hover:bg-secondary md:hidden"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
-          {mobileMenuOpen ? (
-            <X className="h-6 w-6" />
-          ) : (
-            <Menu className="h-6 w-6" />
-          )}
+          {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {mobileMenuOpen && (
-        <div className="border-t bg-background md:hidden">
-          <nav className="flex flex-col gap-2 p-4">
-            <Link
-              href="/"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
-            >
-              Home
-            </Link>
-            <Link
-              href="/monitor"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
-            >
-              Eye Tracking
-            </Link>
-            <Link
-              href="/analytics"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
-            >
-              Analytics
-            </Link>
-            <div className="flex gap-2 pt-2">
-              <Button variant="outline" size="sm" className="flex-1">
-                Sign In
-              </Button>
-              <Button variant="medical" size="sm" className="flex-1">
-                Start
-              </Button>
-            </div>
-          </nav>
-        </div>
-      )}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="absolute left-4 right-4 top-full mt-2 overflow-hidden rounded-2xl glass shadow-soft-lg md:hidden"
+          >
+            <nav className="flex flex-col gap-1 p-4">
+              {[
+                { href: "/", label: "Home" },
+                { href: "/monitor", label: "Monitor" },
+                { href: "/analytics", label: "Analytics" },
+                { href: "#science", label: "Science" },
+              ].map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <div className="mt-3 flex gap-2 border-t border-border pt-4">
+                <Button variant="outline" size="sm" className="flex-1 rounded-xl">
+                  Sign In
+                </Button>
+                <Button size="sm" className="flex-1 rounded-xl bg-brand text-primary-foreground">
+                  Get Started
+                </Button>
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

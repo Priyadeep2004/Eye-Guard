@@ -25,14 +25,16 @@ const data = [
 export function SessionChart() {
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <Clock className="h-5 w-5 text-medical-blue" />
+      <CardHeader className="pb-3">
+        <CardTitle className="flex items-center gap-3 text-base font-semibold">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-calm/10">
+            <Clock className="h-4 w-4 text-calm" />
+          </div>
           Session Duration
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="h-[300px] w-full">
+        <div className="h-[280px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={data}
@@ -40,19 +42,19 @@ export function SessionChart() {
             >
               <CartesianGrid
                 strokeDasharray="3 3"
-                stroke="hsl(var(--border))"
+                stroke="var(--color-border)"
                 opacity={0.5}
                 vertical={false}
               />
               <XAxis
                 dataKey="session"
-                stroke="hsl(var(--muted-foreground))"
+                stroke="var(--color-muted-foreground)"
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
               />
               <YAxis
-                stroke="hsl(var(--muted-foreground))"
+                stroke="var(--color-muted-foreground)"
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
@@ -60,13 +62,13 @@ export function SessionChart() {
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "hsl(var(--card))",
-                  border: "1px solid hsl(var(--border))",
-                  borderRadius: "0.5rem",
-                  boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+                  backgroundColor: "var(--color-card)",
+                  border: "1px solid var(--color-border)",
+                  borderRadius: "0.75rem",
+                  boxShadow: "0 4px 12px -4px rgb(0 0 0 / 0.1)",
                 }}
                 labelStyle={{
-                  color: "hsl(var(--foreground))",
+                  color: "var(--color-foreground)",
                   fontWeight: 600,
                 }}
                 formatter={(value: number) => [
@@ -76,8 +78,8 @@ export function SessionChart() {
               />
               <Bar
                 dataKey="duration"
-                fill="hsl(var(--medical-blue))"
-                radius={[4, 4, 0, 0]}
+                fill="var(--color-calm)"
+                radius={[6, 6, 0, 0]}
                 barSize={32}
               />
             </BarChart>
@@ -85,8 +87,8 @@ export function SessionChart() {
         </div>
         <div className="mt-4 flex items-center justify-center gap-6 text-sm">
           <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-sm bg-medical-blue" />
-            <span className="text-muted-foreground">Session Duration (minutes)</span>
+            <div className="h-3 w-3 rounded-sm bg-calm" />
+            <span className="text-muted-foreground">Session Duration (min)</span>
           </div>
         </div>
       </CardContent>

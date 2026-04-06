@@ -7,19 +7,28 @@ import { BlinkChart } from "@/components/blink-chart";
 import { SessionChart } from "@/components/session-chart";
 import { HealthRecommendations } from "@/components/health-recommendations";
 import { QuickActions } from "@/components/quick-actions";
+import { BarChart3 } from "lucide-react";
 
 export default function AnalyticsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
-      <main className="flex-1 py-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-foreground">
+      <main className="flex-1 pt-28 pb-12">
+        <div className="mx-auto max-w-6xl px-6">
+          {/* Page Header */}
+          <div className="mb-10">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 shadow-soft">
+              <BarChart3 className="h-4 w-4 text-brand" />
+              <span className="text-sm font-medium text-foreground">
+                Analytics Dashboard
+              </span>
+            </div>
+            <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               Health Analytics
             </h1>
-            <p className="mt-2 text-muted-foreground">
+            <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
               Comprehensive insights into your eye health patterns and trends
+              over time.
             </p>
           </div>
 

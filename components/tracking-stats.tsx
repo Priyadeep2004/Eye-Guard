@@ -25,10 +25,8 @@ export function TrackingStats({
   earValue,
   isTracking,
 }: TrackingStatsProps) {
-  // Calculate blink rate progress (optimal is 15-20, max display at 30)
   const blinkRateProgress = Math.min(100, (blinkRate / 30) * 100);
 
-  // Determine blink rate status
   const getBlinkRateStatus = () => {
     if (blinkRate >= 15 && blinkRate <= 20) return "optimal";
     if (blinkRate >= 12 && blinkRate <= 25) return "good";
@@ -39,22 +37,24 @@ export function TrackingStats({
 
   return (
     <Card>
-      <CardHeader className="pb-2">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <Activity className="h-4 w-4 text-medical-teal" />
+      <CardHeader className="pb-3">
+        <CardTitle className="flex items-center gap-3 text-base font-semibold">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10">
+            <Activity className="h-4 w-4 text-brand" />
+          </div>
           Session Statistics
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-3">
         {/* Session Duration */}
-        <div className="rounded-lg border bg-muted/30 p-4">
+        <div className="rounded-xl border border-border bg-secondary/30 p-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-medical-blue/10">
-              <Clock className="h-5 w-5 text-medical-blue" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10">
+              <Clock className="h-5 w-5 text-brand" />
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Session Duration</p>
-              <p className="text-2xl font-bold text-foreground font-mono">
+              <p className="text-2xl font-semibold text-foreground font-mono">
                 {formatDuration(sessionDuration)}
               </p>
             </div>
@@ -62,26 +62,26 @@ export function TrackingStats({
         </div>
 
         {/* Blink Count */}
-        <div className="rounded-lg border bg-muted/30 p-4">
+        <div className="rounded-xl border border-border bg-secondary/30 p-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-success/10">
-              <Eye className="h-5 w-5 text-success" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-heal/10">
+              <Eye className="h-5 w-5 text-heal" />
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Total Blinks</p>
-              <p className="text-2xl font-bold text-foreground">{blinkCount}</p>
+              <p className="text-2xl font-semibold text-foreground">{blinkCount}</p>
             </div>
           </div>
         </div>
 
         {/* Blink Rate */}
-        <div className="rounded-lg border bg-muted/30 p-4">
+        <div className="rounded-xl border border-border bg-secondary/30 p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div
-                className={`flex h-10 w-10 items-center justify-center rounded-lg ${
+                className={`flex h-10 w-10 items-center justify-center rounded-xl ${
                   blinkStatus === "optimal"
-                    ? "bg-success/10"
+                    ? "bg-heal/10"
                     : blinkStatus === "good"
                     ? "bg-warning/10"
                     : "bg-destructive/10"
@@ -90,7 +90,7 @@ export function TrackingStats({
                 <Activity
                   className={`h-5 w-5 ${
                     blinkStatus === "optimal"
-                      ? "text-success"
+                      ? "text-heal"
                       : blinkStatus === "good"
                       ? "text-warning"
                       : "text-destructive"
@@ -99,7 +99,7 @@ export function TrackingStats({
               </div>
               <div>
                 <p className="text-xs text-muted-foreground">Blink Rate</p>
-                <p className="text-2xl font-bold text-foreground">
+                <p className="text-2xl font-semibold text-foreground">
                   {blinkRate}
                   <span className="text-sm font-normal text-muted-foreground">
                     {" "}
@@ -109,9 +109,9 @@ export function TrackingStats({
               </div>
             </div>
             <div
-              className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+              className={`rounded-full px-3 py-1 text-xs font-medium ${
                 blinkStatus === "optimal"
-                  ? "bg-success/10 text-success"
+                  ? "bg-heal/10 text-heal"
                   : blinkStatus === "good"
                   ? "bg-warning/10 text-warning"
                   : "bg-destructive/10 text-destructive"
@@ -129,26 +129,26 @@ export function TrackingStats({
             className="mt-3 h-2"
             indicatorClassName={
               blinkStatus === "optimal"
-                ? "bg-success"
+                ? "bg-heal"
                 : blinkStatus === "good"
                 ? "bg-warning"
                 : "bg-destructive"
             }
           />
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-2 text-xs text-muted-foreground">
             Optimal range: 15-20 blinks/min
           </p>
         </div>
 
         {/* Eye Aspect Ratio */}
-        <div className="rounded-lg border bg-muted/30 p-4">
+        <div className="rounded-xl border border-border bg-secondary/30 p-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-medical-teal/10">
-              <Gauge className="h-5 w-5 text-medical-teal" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-calm/10">
+              <Gauge className="h-5 w-5 text-calm" />
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Eye Aspect Ratio</p>
-              <p className="text-2xl font-bold font-mono text-foreground">
+              <p className="text-2xl font-semibold font-mono text-foreground">
                 {earValue > 0 ? earValue.toFixed(3) : "---"}
               </p>
             </div>
